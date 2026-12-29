@@ -1,7 +1,7 @@
 {
 "layout": "<kind>/<year>/<number>",
 "since": "2026-11-10",
-"note": "Act folders before the layout move were named by the act id (slug); paths maps each id to its folder. Ids not placed by the rule keep their folder.",
+"note": "Act folders before the layout move were named by the act id (slug); paths maps each id to its folder. \"place\" gives a new act its folder; an act no rule places is held.",
 "paths": {
 "constitucion": "constitution/constitucion",
 "decreto-ley-7425-1968": "decreto-ley/1968/7425",
@@ -5756,6 +5756,25 @@
 "ley-15653": "ley/2026/15653",
 "ley-15654": "ley/2026/15654",
 "ley-15655": "ley/2026/15655",
+"ley-15656": "ley/2026/15656",
+"ley-15657": "ley/2026/15657",
+"ley-15658": "ley/2026/15658",
+"ley-15659": "ley/2026/15659",
+"ley-15660": "ley/2026/15660",
+"ley-15661": "ley/2026/15661",
+"ley-15662": "ley/2026/15662",
+"ley-15663": "ley/2026/15663",
+"ley-15664": "ley/2026/15664",
+"ley-15665": "ley/2026/15665",
+"ley-15666": "ley/2026/15666",
+"ley-15667": "ley/2026/15667",
+"ley-15668": "ley/2026/15668",
+"ley-15669": "ley/2026/15669",
+"ley-15670": "ley/2026/15670",
+"ley-15671": "ley/2026/15671",
+"ley-15672": "ley/2026/15672",
+"ley-15673": "ley/2026/15673",
+"ley-15674": "ley/2026/15674",
 "ley-157": "ley/1857/157",
 "ley-1573": "ley/1882/1573",
 "ley-1579": "ley/1882/1579",
@@ -10736,5 +10755,39 @@
 "ley-994": "ley/1875/994",
 "ley-998": "ley/1875/998",
 "ley-999": "ley/1875/999"
-}
+},
+"place": [
+[
+"(ordenanza|decreto|resolucion|decreto-ley)-(\\d[0-9a-z]*)-(1[6-9]\\d\\d|20[0-2]\\d)",
+"\\1/\\3/\\2"
+],
+[
+"(ordenanza|decreto|resolucion|decreto-ley)-(\\d[0-9a-z]*)-(1[6-9]\\d\\d|20[0-2]\\d)-(.+)",
+"\\1/\\3/\\2-\\4"
+],
+{
+"id": "(ordenanza|ley|decreto|decreto-ley)-([0-9a-z-]+)",
+"trailers": {
+"Published": "(?P<year>\\d{4})-.*"
+},
+"to": "\\1/\\g<year>/\\2"
+},
+{
+"id": "(ordenanza|ley|decreto|decreto-ley)-([0-9a-z-]+)",
+"trailers": {
+"In-force": "(?P<year>\\d{4})-.*"
+},
+"to": "\\1/\\g<year>/\\2"
+},
+[
+"(constitu\\w*|konstitu\\w*|verfassung|grundgesetz|lei-organica|ustava|ustav)(-.*)?",
+"constitution/\\g<0>"
+],
+[
+"(cod|kodeks|kodeksi|kodik|kod|codice|code|kodex)[a-z]*-.+",
+"code/\\g<0>"
+]
+],
+"unplaced": "hold",
+"extended": "2026-12-29"
 }
